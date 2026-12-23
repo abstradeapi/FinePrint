@@ -1,0 +1,23 @@
+{
+  "name": "fineprint",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Know what a Parano1d contract can do to you before you fund or accept it.",
+  "bin": {
+    "fineprint": "./bin/fineprint.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/core.test.mjs",
+    "test:differential": "node test/differential.mjs",
+    "test:templates": "node test/templates.mjs",
+    "build": "vite build",
+    "dev": "vite",
+    "serve": "node server.mjs"
+  },
+  "dependencies": {
+    "z3-solver": "^5.5.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}

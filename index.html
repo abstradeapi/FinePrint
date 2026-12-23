@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fineprint — what can this Parano1d contract do to you?</title>
+  <style>
+    :root { --bg:#0b0d12; --panel:#121621; --line:#232a3a; --text:#e8ecf5; --muted:#8b97b0; --broken:#ff4d4f; --proven:#22c55e; --unknown:#eab308; --accent:#6ea8fe; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 80px; }
+    h1 { font-size: 22px; margin: 0 0 4px; letter-spacing:.3px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 13px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+    label { display:block; color:var(--muted); font-size:12px; margin-bottom:6px; text-transform:uppercase; letter-spacing:.5px; }
+    textarea, input, select { width:100%; background:#0d1119; color:var(--text); border:1px solid var(--line); border-radius:7px; padding:10px; font:inherit; }
+    textarea { min-height:110px; resize:vertical; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; }
+    .row > div { flex:1; min-width:160px; }
+    button { background:var(--accent); color:#08111f; border:0; border-radius:7px; padding:10px 16px; font:inherit; font-weight:700; cursor:pointer; }
+    button:disabled { opacity:.5; cursor:default; }
+    .verdict { border-left:3px solid var(--line); padding:10px 14px; margin:8px 0; border-radius:6px; background:#0d1119; }
+    .verdict.broken { border-left-color:var(--broken); }
+    .verdict.proven { border-left-color:var(--proven); }
+    .verdict.unknown { border-left-color:var(--unknown); }
+    .tag { font-weight:700; font-size:12px; padding:1px 7px; border-radius:4px; margin-right:8px; }
+    .tag.broken { background:rgba(255,77,79,.15); color:var(--broken); }
+    .tag.proven { background:rgba(34,197,94,.15); color:var(--proven); }
+    .tag.unknown { background:rgba(234,179,8,.15); color:var(--unknown); }
+    .q { font-weight:600; }
+    .trace { color:var(--muted); font-size:12px; margin-top:6px; white-space:pre-wrap; word-break:break-word; }
+    .rules li { margin-bottom:8px; }
+    .addr { word-break:break-all; color:var(--accent); }
+    .warn { color:var(--broken); }
+    .ok { color:var(--proven); }
+    .muted { color:var(--muted); }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Fineprint</h1>
+    <div class="sub">Know what a Parano1d contract can do to you before you fund or accept it.</div>
+
+    <div class="panel">
+      <label>Contract — paste opening hex or an ObjectInfo JSON file</label>
+      <textarea id="input" placeholder="paste opening_hex (1398 hex chars) or {…}&#10;or choose a file below"></textarea>
+      <div class="row" style="margin-top:10px">
+        <div><input type="file" id="file" accept=".json,.txt" /></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>
+          <label>Your role</label>
+          <select id="role">
+            <option value="claim">Payee / claim side</option>
+            <option value="recovery">Payer / recovery side</option>
+            <option value="funder">Only funding (no role)</option>
+          </select>
+        </div>
+        <div>
+          <label>Expected balance (micronoid)</label>
+          <input id="balance" value="1000" />
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button id="run">Analyze</button>
+        </div>
+      </div>
+      <div id="status" class="muted" style="margin-top:10px;font-size:12px"></div>
+    </div>
+
+    <div id="output"></div>
+  </div>
+  <script type="module" src="/src/app/main.js"></script>
+</body>
+</html>
