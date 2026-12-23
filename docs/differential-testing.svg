@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" width="1200" height="350" role="img" aria-label="Differential Testing Summary — 1600/1600 agreement between Z3 model and official noid_tx interpreter">
+  <defs>
+    <linearGradient id="dBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFCFA"/>
+      <stop offset="100%" stop-color="#FFF5EC"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="50%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <pattern id="matrixTile" width="56" height="56" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="4" fill="#EA580C" fill-opacity="0.88"/>
+      <circle cx="21" cy="7" r="4" fill="#FB923C" fill-opacity="0.72"/>
+      <circle cx="35" cy="7" r="4" fill="#F97316" fill-opacity="0.82"/>
+      <circle cx="49" cy="7" r="4" fill="#FDBA74" fill-opacity="0.90"/>
+
+      <circle cx="7" cy="21" r="4" fill="#FDBA74" fill-opacity="0.85"/>
+      <circle cx="21" cy="21" r="4" fill="#EA580C" fill-opacity="0.90"/>
+      <circle cx="35" cy="21" r="4" fill="#FB923C" fill-opacity="0.75"/>
+      <circle cx="49" cy="21" r="4" fill="#F97316" fill-opacity="0.80"/>
+
+      <circle cx="7" cy="35" r="4" fill="#F97316" fill-opacity="0.78"/>
+      <circle cx="21" cy="35" r="4" fill="#FDBA74" fill-opacity="0.92"/>
+      <circle cx="35" cy="35" r="4" fill="#EA580C" fill-opacity="0.86"/>
+      <circle cx="49" cy="35" r="4" fill="#FB923C" fill-opacity="0.70"/>
+
+      <circle cx="7" cy="49" r="4" fill="#FB923C" fill-opacity="0.76"/>
+      <circle cx="21" cy="49" r="4" fill="#F97316" fill-opacity="0.84"/>
+      <circle cx="35" cy="49" r="4" fill="#FDBA74" fill-opacity="0.88"/>
+      <circle cx="49" cy="49" r="4" fill="#EA580C" fill-opacity="0.92"/>
+    </pattern>
+    <filter id="dShadow" x="-10%" y="-15%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#9A3412" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="350" rx="20" fill="url(#dBg)" stroke="#F0DEC9" stroke-width="1.2"/>
+
+  <text x="48" y="42" font-family="'Raleway', 'Avenir Next', system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6" fill="#C2410C">DIFFERENTIAL VERIFICATION · README METRICS</text>
+  <text x="48" y="70" font-family="'Raleway', 'Avenir Next', system-ui, sans-serif" font-size="24" font-weight="800" fill="#1F1612">Z3 Symbolic Model vs Official Interpreter</text>
+
+  <!-- CARD 1: Radial 1600/1600 KPI -->
+  <g transform="translate(48, 96)" filter="url(#dShadow)">
+    <rect width="310" height="194" rx="16" fill="#FFFFFF" stroke="#F1D9C5" stroke-width="1.3"/>
+    <g transform="translate(96, 97)">
+      <circle r="66" fill="none" stroke="#FBE9DA" stroke-width="14"/>
+      <circle r="66" fill="none" stroke="url(#ringGrad)" stroke-width="14" stroke-linecap="round"/>
+      <text y="6" text-anchor="middle" font-family="'Raleway', system-ui, sans-serif" font-size="30" font-weight="800" fill="#1F1612">100%</text>
+      <text y="24" text-anchor="middle" font-family="'Raleway', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#C2410C">MATCH</text>
+    </g>
+    <g transform="translate(184, 62)">
+      <text y="0" font-family="'Raleway', system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#8A6C5B">AGREEMENT</text>
+      <text y="32" font-family="'Raleway', system-ui, sans-serif" font-size="24" font-weight="800" fill="#1F1612">1600<tspan fill="#C2410C">/1600</tspan></text>
+      <line x1="0" y1="48" x2="100" y2="48" stroke="#F3E2D4" stroke-width="1"/>
+      <text y="68" font-family="'Raleway', system-ui, sans-serif" font-size="12" font-weight="700" fill="#15803D">0 disagreements</text>
+      <text y="86" font-family="'Raleway', system-ui, sans-serif" font-size="11" font-weight="500" fill="#7A5F50">single-call scope</text>
+    </g>
+  </g>
+
+  <!-- CARD 2: Visual 20x8 Agreement Matrix -->
+  <g transform="translate(382, 96)" filter="url(#dShadow)">
+    <rect width="340" height="194" rx="16" fill="#FFFFFF" stroke="#F1D9C5" stroke-width="1.3"/>
+    <text x="24" y="30" font-family="'Raleway', system-ui, sans-serif" font-size="13" font-weight="800" fill="#1F1612">Differential Sample Grid</text>
+    <text x="316" y="30" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#C2410C">1 dot = 10 runs</text>
+    <rect x="30" y="44" width="280" height="112" rx="6" fill="url(#matrixTile)"/>
+    <text x="30" y="177" font-family="'Raleway', system-ui, sans-serif" font-size="11" font-weight="600" fill="#634B3E">All 1,600 randomized calls matched noid_tx</text>
+  </g>
+
+  <!-- CARD 3: Verification Commands -->
+  <g transform="translate(746, 96)" filter="url(#dShadow)">
+    <rect width="406" height="194" rx="16" fill="#FFFFFF" stroke="#F1D9C5" stroke-width="1.3"/>
+    <text x="24" y="30" font-family="'Raleway', system-ui, sans-serif" font-size="13" font-weight="800" fill="#1F1612">Repository Test Suites</text>
+
+    <rect x="20" y="44" width="366" height="40" rx="10" fill="#FFF9F4" stroke="#F3E2D4" stroke-width="1"/>
+    <text x="34" y="61" font-family="'SFMono-Regular', ui-monospace, monospace" font-size="11" font-weight="700" fill="#9A3412">npm test</text>
+    <text x="34" y="76" font-family="'Raleway', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#634B3E">Decoder, identity, template, replay, pinned-model</text>
+
+    <rect x="20" y="92" width="366" height="40" rx="10" fill="#FFF3E8" stroke="#F5B98A" stroke-width="1.1"/>
+    <text x="34" y="109" font-family="'SFMono-Regular', ui-monospace, monospace" font-size="11" font-weight="700" fill="#C2410C">npm run test:differential</text>
+    <text x="372" y="109" text-anchor="end" font-family="'Raleway', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#EA580C">1600/1600</text>
+    <text x="34" y="124" font-family="'Raleway', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#634B3E">Random programs &#215; calls: Z3 vs real interpreter</text>
+
+    <rect x="20" y="140" width="366" height="40" rx="10" fill="#FFF9F4" stroke="#F3E2D4" stroke-width="1"/>
+    <text x="34" y="157" font-family="'SFMono-Regular', ui-monospace, monospace" font-size="11" font-weight="700" fill="#9A3412">npm run test:templates</text>
+    <text x="372" y="157" text-anchor="end" font-family="'Raleway', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#7C5642">6 templates</text>
+    <text x="34" y="172" font-family="'Raleway', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#634B3E">All six templates, hand-checked expectations</text>
+  </g>
+
+  <g transform="translate(48, 304)">
+    <rect width="1104" height="30" rx="9" fill="#FFFFFF" stroke="#F0DEC9" stroke-width="1"/>
+    <circle cx="19" cy="15" r="3.8" fill="#F59E0B"/>
+    <text x="32" y="19" font-family="'Raleway', system-ui, sans-serif" font-size="11" font-weight="600" fill="#5A4032">
+      <tspan font-weight="800" fill="#92400E">Honest Scope:</tspan> Single-call verdicts are exact · Multi-call checks are bounded (default depth 3) · Fee-drain question is currently bounded-only (reported as Unknown)
+    </text>
+  </g>
+</svg>
